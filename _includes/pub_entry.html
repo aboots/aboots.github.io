@@ -63,6 +63,10 @@
         <span class="pub-kind">Workshop</span>
       {% elsif pub.kind == "findings" %}
         <span class="pub-kind">Findings</span>
+      {% elsif pub.kind == "oral" %}
+        <span class="pub-kind">Oral</span>
+      {% elsif pub.kind == "spotlight" %}
+        <span class="pub-kind">Spotlight</span>
       {% endif %}
       {% if pub.detail %}
         <span class="pub-detail">{{ pub.detail }}</span>
