@@ -8,8 +8,8 @@
 #   preview: "/images/publications/example.webp"  teaser on a featured card and a thumbnail in the year list
 #   preview_alt: "What the figure shows"
 #   month, detail, note, venue
-#   kind: findings | workshop        adds a second pill; omit for a main venue
-#   status: published | under_review | preprint
+#   kind: findings | workshop | oral | spotlight   adds a second pill; omit for a main venue
+#   status: published | accepted | under_review | preprint
 #   venue_class: neurips, emnlp, acl, miccai, mlhc, iclr, ipcai, acm, ecir,
 #                semeval, spie, review, preprint
 #   topics: medical, multimodal, nlp, survey, ml
@@ -19,6 +19,24 @@
 #     icons: paper, arxiv, code, project, dataset, poster, models, openreview
 #
 # His name is bolded automatically when it matches site.author.name.
+
+- id: abootorabi2026centeraware
+  title: "Center-Aware Ordinal Learning for Prostate Cancer Grading from Histopathology Images"
+  status: accepted
+  abbr: "SPIE Medical Imaging"
+  venue_class: spie
+  kind: oral
+  venue: "SPIE Medical Imaging 2027"
+  year: 2026
+  topics: [medical]
+  authors:
+    - name: Mohammad Mahdi Abootorabi
+    - name: Parvin Mousavi
+    - name: Purang Abolmaesumi
+  links:
+    - label: arXiv
+      icon: arxiv
+      url: https://arxiv.org/abs/2611.28419
 
 - id: abootorabi2026protocouncil
   title: "ProtoCouncil: Multi-Encoder Anatomical Prototypes for Prostate Cancer Detection in Micro-Ultrasound"
@@ -120,7 +138,7 @@
       url: https://huggingface.co/datasets/DeepRCL/SteeringGeometry
 
 - id: abootorabi2026prototta
-  title: "ProtoTTA: Prototype-Guided Test-Time Adaptation"
+  title: "ProtoTTA: Explainable Test-Time Adaptation via Prototype Guidance"
   selected: true
   status: under_review
   abbr: "Submitted to ICLR 2027"
