@@ -20,6 +20,23 @@
 #
 # His name is bolded automatically when it matches site.author.name.
 
+- id: abootorabi2026centeraware
+  title: "Center-Aware Ordinal Learning for Prostate Cancer Grading from Histopathology Images"
+  status: preprint
+  venue_class: preprint
+  venue: "arXiv preprint arXiv:2611.28419"
+  year: 2026
+  month: November
+  topics: [medical]
+  authors:
+    - name: Mohammad Mahdi Abootorabi
+    - name: Parvin Mousavi
+    - name: Purang Abolmaesumi
+  links:
+    - label: arXiv
+      icon: arxiv
+      url: https://arxiv.org/abs/2611.28419
+
 - id: abootorabi2026protocouncil
   title: "ProtoCouncil: Multi-Encoder Anatomical Prototypes for Prostate Cancer Detection in Micro-Ultrasound"
   status: under_review
@@ -120,7 +137,7 @@
       url: https://huggingface.co/datasets/DeepRCL/SteeringGeometry
 
 - id: abootorabi2026prototta
-  title: "ProtoTTA: Prototype-Guided Test-Time Adaptation"
+  title: "ProtoTTA: Explainable Test-Time Adaptation via Prototype Guidance"
   selected: true
   status: under_review
   abbr: "Submitted to ICLR 2027"
