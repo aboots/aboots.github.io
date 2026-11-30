@@ -20,24 +20,6 @@
 #
 # His name is bolded automatically when it matches site.author.name.
 
-- id: abootorabi2026centeraware
-  title: "Center-Aware Ordinal Learning for Prostate Cancer Grading from Histopathology Images"
-  status: accepted
-  abbr: "SPIE Medical Imaging"
-  venue_class: spie
-  kind: oral
-  venue: "SPIE Medical Imaging 2027"
-  year: 2026
-  topics: [medical]
-  authors:
-    - name: Mohammad Mahdi Abootorabi
-    - name: Parvin Mousavi
-    - name: Purang Abolmaesumi
-  links:
-    - label: arXiv
-      icon: arxiv
-      url: https://arxiv.org/abs/2611.28419
-
 - id: abootorabi2026protocouncil
   title: "ProtoCouncil: Multi-Encoder Anatomical Prototypes for Prostate Cancer Detection in Micro-Ultrasound"
   status: under_review
@@ -332,6 +314,26 @@
     - label: arXiv
       icon: arxiv
       url: https://arxiv.org/abs/2603.00774
+
+- id: abootorabi2026centeraware
+  title: "Center-Aware Ordinal Learning for Prostate Cancer Grading from Histopathology Images"
+  status: accepted
+  abbr: "SPIE Medical Imaging"
+  venue_class: spie
+  kind: oral
+  venue: "SPIE Medical Imaging 2027"
+  year: 2026
+  topics: [medical]
+  preview: /images/publications/center-aware-ordinal.webp
+  preview_alt: "Training framework with attention-based MIL and the center-aware ordinal contrastive loss, plus UMAP of learned representations."
+  authors:
+    - name: Mohammad Mahdi Abootorabi
+    - name: Parvin Mousavi
+    - name: Purang Abolmaesumi
+  links:
+    - label: arXiv
+      icon: arxiv
+      url: https://arxiv.org/abs/2611.28419
 
 - id: abootorabi2025mmrag
   title: "Ask in Any Modality: A Comprehensive Survey on Multimodal Retrieval-Augmented Generation"
