@@ -1,12 +1,15 @@
 # Publications rendered on /research/.
 #
 # To feature a paper, set selected: true (highlight: true also works).
-# Featured cards follow the order of entries in this file. Delete the flag to
-# remove a paper from Selected publications.
+# Selected cards are ordered by sort_date (newest first). Delete the flag to
+# remove a paper from Selected publications. The All publications year lists
+# follow the order of entries in this file, grouped by `year`.
 #
 # Optional fields:
 #   preview: "/images/publications/example.webp"  teaser on a featured card and a thumbnail in the year list
 #   preview_alt: "What the figure shows"
+#   venue_year: 2027                 conference year on the badge, when it differs from `year`
+#   sort_date: "2027-04-26"          conference start date for Selected order only; not shown
 #   month, detail, note, venue
 #   kind: findings | workshop | oral | spotlight   adds a second pill; omit for a main venue
 #   status: published | accepted | under_review | preprint
@@ -28,6 +31,7 @@
   venue: "Early Accepted at IPCAI 2027"
   detail: "Early Accepted at IPCAI 2027"
   year: 2026
+  venue_year: 2027
   month: November
   topics: [medical]
   preview: /images/publications/protocouncil.webp
@@ -61,6 +65,7 @@
   venue: "NeurIPS 2026 Main Track"
   detail: "Main Track"
   year: 2026
+  sort_date: "2026-12-06"
   topics: [multimodal]
   preview: /images/publications/semantic-motion-anchors.webp
   preview_alt: "Overview of semantic motion anchors: contrastive gesture and speech encoders supervised by structured semantic descriptions."
@@ -98,6 +103,7 @@
   venue: "EMNLP 2026 Main Conference (top 15.4%)"
   detail: "Main Conference (top 15.4%)"
   year: 2026
+  sort_date: "2026-10-24"
   topics: [nlp]
   preview: /images/publications/steering-geometry.webp
   preview_alt: "Steering Geometry pipeline: contrastive value benchmark, steering-vector extraction, and geometry validation."
@@ -130,6 +136,8 @@
   venue: "ICLR 2027 (24% acceptance)"
   detail: "ICLR 2027 (24% acceptance). Third Workshop on Test-Time Updates (Main Track) at ICLR 2026"
   year: 2026
+  venue_year: 2027
+  sort_date: "2027-04-26"
   month: April
   topics: [ml]
   preview: /images/publications/prototta.webp
@@ -185,6 +193,7 @@
   kind: findings
   venue: "Findings of ACL 2026"
   year: 2026
+  sort_date: "2026-07-02"
   topics: [multimodal, nlp]
   preview: /images/publications/bloombench.webp
   preview_alt: "BloomBench construction pipeline, from scenario ideation through bilingual VQA and human verification."
@@ -217,6 +226,7 @@
   venue: "Early Accepted at MICCAI 2026 (top 9%)"
   detail: "Early Accepted (top 9%)"
   year: 2026
+  sort_date: "2026-09-27"
   topics: [medical]
   preview: /images/publications/where-to-look.webp
   preview_alt: "Prost-RL framework: a policy learns spatial attention maps that guide multi-task micro-ultrasound cancer detection."
@@ -325,6 +335,7 @@
   kind: oral
   venue: "SPIE Medical Imaging 2027"
   year: 2026
+  venue_year: 2027
   topics: [medical]
   preview: /images/publications/center-aware-ordinal.webp
   preview_alt: "Training framework with attention-based MIL and the center-aware ordinal contrastive loss, plus UMAP of learned representations."
@@ -346,6 +357,7 @@
   kind: findings
   venue: "Findings of ACL 2025"
   year: 2025
+  sort_date: "2025-07-27"
   month: July
   note: "+175 Citations and +545 GitHub Stars"
   topics: [survey, multimodal, nlp]
@@ -379,6 +391,7 @@
   venue_class: ecir
   venue: "ECIR 2025"
   year: 2025
+  sort_date: "2025-04-06"
   month: April
   topics: [multimodal, nlp]
   preview: /images/publications/clasp.webp
