@@ -12,10 +12,12 @@
     <section class="pub-selected-wrap" aria-labelledby="selected-heading">
       <h3 id="selected-heading">Selected publications</h3>
       <div class="pub-selected">
-        {% for pub in site.data.publications %}
-          {% if pub.selected or pub.highlight %}
-            {% include pub_entry.html pub=pub variant="card" me_name=me_name %}
-          {% endif %}
+        {% comment %}Venue date only. Year sections below stay in file order.{% endcomment %}
+        {% assign by_selected = site.data.publications | where: "selected", true %}
+        {% assign by_highlight = site.data.publications | where: "highlight", true %}
+        {% assign selected_pubs = by_selected | concat: by_highlight | uniq: "id" | sort: "sort_date" | reverse %}
+        {% for pub in selected_pubs %}
+          {% include pub_entry.html pub=pub variant="card" me_name=me_name %}
         {% endfor %}
       </div>
     </section>

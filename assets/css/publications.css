@@ -224,7 +224,6 @@
 }
 
 .publications .pub-badge,
-.publications .pub-year-pill,
 .publications .pub-kind,
 .publications .pub-selected-mark {
   display: inline-flex;
@@ -252,14 +251,6 @@
 
 .publications .pub-entry[data-status="under_review"] .pub-badge.is-outline {
   border-style: dashed;
-}
-
-.publications .pub-year-pill {
-  padding: 0.2rem 0.48rem;
-  background: #e7edf2;
-  color: #1c2833;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
 }
 
 .publications .pub-kind,

@@ -45,14 +45,16 @@
   {% endif %}
   <div class="pub-body">
     <div class="pub-meta">
+      {% assign badge_year = pub.venue_year | default: pub.year %}
       {% if pub.status == "under_review" %}
-        <span class="pub-badge is-outline">{% if pub.abbr %}{{ pub.abbr }}{% else %}Under review{% endif %}</span>
+        <span class="pub-badge is-outline">{% if pub.abbr %}{{ pub.abbr }}{% else %}Under review{% endif %} {{ badge_year }}</span>
       {% elsif pub.status == "preprint" %}
-        <span class="pub-badge is-outline">arXiv preprint</span>
+        <span class="pub-badge is-outline">arXiv preprint {{ badge_year }}</span>
       {% elsif pub.abbr %}
-        <span class="pub-badge">{{ pub.abbr }}</span>
+        <span class="pub-badge">{{ pub.abbr }} {{ badge_year }}</span>
+      {% else %}
+        <span class="pub-badge">{{ badge_year }}</span>
       {% endif %}
-      <span class="pub-year-pill">{{ pub.year }}</span>
       {% if pub.month %}
         <span class="pub-month">{{ pub.month }}</span>
       {% endif %}
