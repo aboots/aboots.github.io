@@ -10,7 +10,7 @@
 #   preview_alt: "What the figure shows"
 #   venue_year: 2027                 conference year on the badge, when it differs from `year`
 #   sort_date: "2027-04-26"          conference start date for Selected order only; not shown
-#   month, detail, note, venue
+#   detail, note, venue
 #   kind: findings | workshop | oral | spotlight   adds a second pill; omit for a main venue
 #   status: published | accepted | under_review | preprint
 #   venue_class: neurips, emnlp, acl, miccai, mlhc, iclr, ipcai, acm, ecir,
@@ -32,7 +32,6 @@
   detail: "Early Accepted (top 12.6%)"
   year: 2026
   venue_year: 2027
-  month: November
   topics: [medical]
   preview: /images/publications/protocouncil.webp
   preview_alt: "ProtoCouncil pipeline: three encoders propose anatomical prototypes, then a label-free vote fuses or abstains."
@@ -133,12 +132,11 @@
   status: accepted
   abbr: ICLR
   venue_class: iclr
-  venue: "ICLR 2027 (24% acceptance)"
-  detail: "ICLR 2027 (24% acceptance). Third Workshop on Test-Time Updates (Main Track) at ICLR 2026"
+  venue: "ICLR 2027 Main Conference (24% acceptance)"
+  detail: "Main Conference (24% acceptance)"
   year: 2026
   venue_year: 2027
   sort_date: "2027-04-26"
-  month: April
   topics: [ml]
   preview: /images/publications/prototta.webp
   preview_alt: "ProtoTTA method: prototype selection, reliable-sample filtering, and a weighted prototype loss at test time."
@@ -358,7 +356,6 @@
   venue: "Findings of ACL 2025"
   year: 2025
   sort_date: "2025-07-27"
-  month: July
   note: "+175 Citations and +545 GitHub Stars"
   topics: [survey, multimodal, nlp]
   preview: /images/publications/mm-rag.webp
@@ -392,7 +389,6 @@
   venue: "ECIR 2025"
   year: 2025
   sort_date: "2025-04-06"
-  month: April
   topics: [multimodal, nlp]
   preview: /images/publications/clasp.webp
   preview_alt: "CLASP overview: contrastive training of speech, spectrogram, and text encoders, plus the retrieval task."
@@ -428,7 +424,6 @@
   venue: "SemEval at ACL 2025"
   detail: "at ACL"
   year: 2025
-  month: July
   topics: [nlp]
   preview: /images/publications/multimind.webp
   preview_alt: "MultiMind pipeline: dual encoders, contrastive scoring, and LLM reranking for cross-lingual claim retrieval."
@@ -450,7 +445,6 @@
   status: preprint
   venue_class: preprint
   year: 2025
-  month: May
   note: "+40 Citations"
   topics: [survey, multimodal]
   preview: /images/publications/character-animation.webp
@@ -496,7 +490,6 @@
   venue: "SemEval at NAACL 2024"
   detail: "at NAACL"
   year: 2024
-  month: June
   topics: [nlp]
   preview: /images/publications/semeval-2024-emotion.webp
   preview_alt: "Three history-based architectures for emotion recognition in code-mixed conversations."
@@ -521,7 +514,6 @@
   venue: "SemEval at NAACL 2024"
   detail: "at NAACL"
   year: 2024
-  month: June
   topics: [nlp, multimodal]
   preview: /images/publications/semeval-2024-cause.webp
   preview_alt: "Emotion-cause model: embedding extraction, cause-pair classification, and cause-span extraction."

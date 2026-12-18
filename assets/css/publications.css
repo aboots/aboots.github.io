@@ -269,12 +269,6 @@
   letter-spacing: 0.04em;
 }
 
-.publications .pub-month {
-  color: var(--pub-muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
 .publications .pub-detail {
   color: #1e3448;
   font-size: 0.8rem;
