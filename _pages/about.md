@@ -34,7 +34,7 @@ My fields of interest are:
 <h3 class="header-color">Recent News</h3>
 <ul markdown='1'>
 <li>2026-12 – Our paper (<a href="https://arxiv.org/abs/2604.15494">ProtoTTA: Explainable Test-Time Adaptation via Prototype Guidance</a>) has been accepted to ICLR 2027 (24% acceptance).</li>
-<li>2026-12 – Our paper (<a href="https://arxiv.org/abs/2611.09058">ProtoCouncil: Multi-Encoder Anatomical Prototypes for Prostate Cancer Detection in Micro-Ultrasound</a>) is top 12.6% (early accept) at IPCAI 2027.</li>
+<li>2026-12 – Our paper (<a href="https://arxiv.org/abs/2611.09058">ProtoCouncil: Multi-Encoder Anatomical Prototypes for Prostate Cancer Detection in Micro-Ultrasound</a>) has been early accepted (top 12.6%) at IPCAI 2027.</li>
 <li>2026-09 – I traveled to Strasbourg, France to attend MICCAI 2026.</li>
 <li>2026-09 – Our paper (<a href="https://arxiv.org/abs/2605.30608">Semantic Motion Anchors</a>) has been accepted to NeurIPS 2026 Main Track!</li>
 <li>2026-09 – I started working at <a href="https://rbcborealis.com/">RBC Borealis</a> as an ML Research Intern.</li> 
