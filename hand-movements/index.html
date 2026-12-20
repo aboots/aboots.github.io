@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-+OjOj9+Om8Pafj7wYY+rQNJYloRD5XTMeZOzRyimEPs='; connect-src https://script.google.com https://script.googleusercontent.com"><title>Hand movements and words</title>
+<style>
+*{box-sizing:border-box}body{font:18px system-ui;color:#1b3040;margin:0;background:#fafafa}main{max-width:1180px;padding:14px 22px;margin:auto;text-align:center}h1{font-size:26px}#intro{max-width:680px;margin:5vh auto;line-height:1.55;text-align:left}button{cursor:pointer;background:white;border:1px solid #71879a;padding:10px 20px;font:inherit;margin:5px;border-radius:7px;color:inherit}button:hover,button:focus,.primary{background:#174966;color:white}button:disabled{opacity:.35;cursor:default}header{display:flex;align-items:center;justify-content:space-between;color:#405871}canvas{max-width:100%;height:min(48vh,480px);background:#eff3f6;border-radius:14px}#cue{border-radius:8px;padding:5px 22px;font-size:24px;min-width:130px;background:#e1e9ed;font-weight:650}#cue.hot{color:white;background:#075c61}#q{font-size:21px;font-weight:600;margin:8px 0}progress{display:block;width:100%;margin:9px auto;height:8px;accent-color:#087575}small{display:block;color:#405871;font-size:15px}#end{margin:16vh auto}#welcome{max-width:600px;margin:9vh auto;text-align:left;line-height:1.55}#welcome h1{font:normal clamp(33px,5vw,50px)/1.08 Georgia;color:#143e46;margin:.45em 0}.tag,label{display:block;color:#075c61;font-weight:bold;letter-spacing:.09em;font-size:13px}label{margin:2em 0 .65em;letter-spacing:.02em;font-size:16px}input{font-size:16px;max-width:100%}input::file-selector-button{padding:12px 20px;border:0;color:white;border-radius:6px;background:#075c61;margin-right:12px;cursor:pointer}main{border-top:5px solid #075c61}#notice{color:#87320e}canvas{object-fit:contain}#end{max-width:640px;line-height:1.55;margin:14vh auto}</style>
+<main>
+<section id="welcome"><div class="tag">INVITATION ONLY &nbsp; / &nbsp; 10 MINUTES</div>
+<h1>Hand movements and words</h1>
+<p>Compare two animations and decide which movement fits a word better.</p>
+<p>This study is closed to public enrollment. If you have an appointment, open the session file your coordinator provided on a laptop or desktop. The animations stay on this device.</p>
+<label for="file">Private session file</label><input id="file" type="file" accept=".gesture"><p id="notice" role="status"></p></section>
+<section id="intro" hidden><h1>Hand movements and words</h1>
+<p>You’ll see two silent animations side by side. Look at the word in the middle. It lights up when it would be spoken. Watch both people and consider the movement around that moment.</p>
+<p>Choose which movement fits the word better. Then say which looks more natural over the whole clip. You can replay the pair. Choose <b>No difference</b> if both seem equally good or bad, or <b>Cannot tell</b> if you are unsure.</p>
+<p>There are two practice pairs and 18 study pairs. Allow up to ten minutes. Taking part is voluntary. You may stop at any time by closing this window. After the last pair or the ten-minute time limit, you can submit your answers to a private Google Sheet. The study records random session and pair codes, choices, timings and replay counts. GitHub and Google may process network information. Close the page before submitting to discard your answers. Please read the coordinator's information and consent form before starting.</p>
+<button class="primary" id="begin">I have given consent. Start practice</button></section>
+<section id="task" hidden><header><span id="count"></span><span id="cue"></span><button id="replay">Replay</button></header><progress id="bar" max="120"></progress>
+<canvas width="1600" height="680" id="movie"></canvas>
+<div id="q"></div><div id="opts"></div>
+<small>No difference means equal. Cannot tell means you are unsure.</small></section>
+<section id="end" hidden><h1>Thank you</h1><p><span id="message" role="status">Submit your answers to the study or close this page to discard them.</span></p><button id="submit" class="primary">Submit answers</button><button id="save" hidden>Save a local copy</button></section></main>
+<script>
+"use strict";
+let data, envelope; const get=s=>document.getElementById(s),cx=get("movie").getContext("2d"),times=()=>performance.now();
+let index=-1, start, item, frame, started, active, turn=0, plays, fit, timeout, saved, waiting=true;
+let answers=[];
+
+const ready=()=>!document.hidden&&innerWidth>=960&&innerHeight>=660;
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function approved(env){
+ const key=await crypto.subtle.importKey('spki',bytes('MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQDwy0NgtMSYnx4UQI1gl2KotIWuuVwmp3LLqaY+1suJrBnBNwNqRJzKn7uPD9JFpD6II1OXe4a0meO1cMWiWhA=='),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ const content=new TextEncoder().encode(JSON.stringify([env.url,env.ticket,env.file]));
+ return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes(env.signature),content);
+}
+const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
+get('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ e.target.disabled=true;
+ try{
+  if(innerWidth<960||innerHeight<660)throw Error('screen');
+  if(f.size>3000000)throw Error();
+  const env=JSON.parse(await f.text()),d=env.data;
+  if(!await approved(env)||!/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(env.url)||!/^[a-f0-9]{64}$/.test(env.ticket)||env.file!==await sha(JSON.stringify(d)))throw Error();
+  if(!/^[a-zA-Z][a-zA-Z0-9_-]{12}$/.test(d.session)||d.trials.length!==20)throw Error();
+  for(const t of d.trials)if(t.xyz.length!==2||t.xyz.some(s=>atob(s).length!==39930)||typeof t.word!=='string'||!Number.isFinite(t.scale)||!Array.isArray(t.t)||!Array.isArray(t.mid))throw Error();
+  envelope=env;data=d;get('welcome').hidden=true;get('intro').hidden=false;
+ }catch(err){get('notice').textContent=err.message==='screen'?'Please enlarge this window on a desktop or laptop, then choose the file again.':'This file could not be opened. Please check with your coordinator.';e.target.value='';e.target.disabled=false}
+};
+get('submit').onclick=async()=>{
+ const b=get('submit'),msg=get('message');b.disabled=true;msg.textContent='Sending your answers…';
+ try{
+  const {url,ticket,file}=envelope;
+  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),30000);
+  const res=await fetch(url,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({ticket,file,raw:saved}),signal:ctl.signal});
+  const r=await res.json();clearTimeout(timer);
+  if(!res.ok||r.ok!==true||r.session!==data.session||r.digest!==await sha(saved))throw Error();
+  b.hidden=true;get('save').hidden=true;msg.textContent='Answers received. Your session code is '+data.session+'. You can close the page.';
+ }catch{msg.textContent='Receipt unconfirmed. Please retry, or save a copy and ask your coordinator for help. Do not repeat the study.';get('save').hidden=false;b.disabled=false;b.textContent='Retry submission'}
+};
+function portrait(v,f,side) {
+ const p=[],c=.8660254,s=.5,sc=item.scale,mid=item.mid;
+ for(let i=0;i<55;i++){let j=(55*f+i)*3,x=v[j]/4000,y=v[j+1]/4000,z=v[j+2]/4000;
+ p.push([400+800*side+sc*(c*x-s*z-mid[0]),358-sc*(y-mid[1]),s*x+c*z])}
+ const ink='#283949',shirt='#416784',skin='#d8a67c',pieces=[];
+ const put=(depth,fn)=>pieces.push([depth,fn]);
+ function line(a,b,w,color,border=0){cx.lineCap='round';cx.beginPath();cx.moveTo(...p[a].slice(0,2));cx.lineTo(...p[b].slice(0,2));if(border){cx.lineWidth=sc*w+border;cx.strokeStyle=ink;cx.stroke()}cx.lineWidth=sc*w;cx.strokeStyle=color;cx.stroke()}
+ function polygon(ids,col){cx.beginPath();ids.forEach((k,i)=>cx[i?'lineTo':'moveTo'](p[k][0],p[k][1]));cx.closePath();cx.fillStyle=col;cx.fill();cx.lineWidth=1.8;cx.strokeStyle=ink;cx.stroke()}
+ function link(a,b,w,col){put((p[a][2]+p[b][2])/2,()=>line(a,b,w,col,3))}
+ put(p[9][2],()=>{line(12,15,.25,skin,3);line(0,9,.92,shirt,4);line(16,17,.32,shirt,4);polygon([16,17,2,1],shirt);line(9,12,.45,shirt);cx.beginPath();cx.ellipse(p[15][0],p[15][1],.265*sc,.36*sc,0,0,2*Math.PI);cx.fillStyle='#e7bea1';cx.fill();cx.lineWidth=2;cx.strokeStyle=ink;cx.stroke()});
+ for(let h=0;h<2;h++){
+ let w=20+h,m=25+h*15;
+ link(16+h,18+h,.22,shirt);link(18+h,w,.15,skin);
+ put(p[w][2],()=>{
+ const a=p[w],b=p[m],d=p[m+6],face=((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]))*(h?1:-1)>0;
+ const col=face?'#ffe1b7':'#b47958';line(w,m+3,.157,col,2);polygon([w,m,m+3,m+9,m+6],col);
+ for(const off of [0,3,6,9,12]){let i=m+off;if(off===12)line(w,i,.06,col,2);line(i,i+1,.049,col,2);line(i+1,i+2,.04,col,2);line(i,i+1,.041,col)}
+ })}pieces.sort((a,b)=>b[0]-a[0]).forEach(z=>z[1]());
+}
+function show(f){cx.clearRect(0,0,1600,680);cx.fillStyle='#c6d5dc';cx.fillRect(799,0,2,680);cx.font='bold 32px system-ui';cx.fillStyle='#355368';cx.fillText('Left',22,44);cx.fillText('Right',822,44);portrait(item.v[0],f,0);portrait(item.v[1],f,1);get('bar').value=f;get('cue').className=f>=item.t[0]&&f<=item.t[1]?'hot':''}
+let interrupted=false,lastFrame;
+function pause(){
+ if(index<0||saved||interrupted)return;
+ interrupted=true;cancelAnimationFrame(frame);waiting=true;get('replay').disabled=false;get('replay').textContent='Restart pair';controls();
+ get('q').textContent='Keep this tab visible in a large window and restart the pair.';
+}
+for(const event of ['visibilitychange','resize'])window.addEventListener(event,()=>{if(index>=0&&!saved&&times()-start>=600000)return finish();if(!ready())pause()},true);
+function play(){if(!ready())return pause();if(interrupted&&get('bar').value<120)plays--;interrupted=false;lastFrame=times();get('replay').textContent='Replay';cancelAnimationFrame(frame);plays++;started=times();get('replay').disabled=true;waiting=true;controls();function loop(){if(!ready()||times()-lastFrame>200)return pause();lastFrame=times();let i=Math.min(120,Math.floor((times()-started)*.03));show(i);if(i<120)frame=requestAnimationFrame(loop);else{waiting=false;get('replay').disabled=false;controls()}}loop()}
+function controls(){get('q').textContent=turn?'Which movement looks more natural over the whole clip?':'Which movement fits the word better when it lights up?';get('opts').replaceChildren();for(let t of ['Left','Right','No difference','Cannot tell']){let b=document.createElement('button');b.textContent=t;b.disabled=waiting;b.onclick=()=>{if(interrupted||saved||waiting)return;if(!ready())return pause();if(times()-start>=600000)return finish();if(!turn){fit=t;turn=1;controls();waiting=true;setTimeout(()=>{if(!interrupted&&!get('replay').disabled)waiting=false},330)}else{if(index>=2)answers.push({id:item.id,fit,natural:t,views:plays,seconds:(times()-active)/1000});next()}};get('opts').append(b)}}
+function next(){index++;get('bar').value=0;if(index===data.trials.length)return finish();active=times();item=data.trials[index];item.v=item.xyz.map(x=>new Int16Array(Uint8Array.from(atob(x),a=>a.charCodeAt(0)).buffer));get('cue').textContent=item.word;get('count').textContent=index<2?'Practice '+(index+1)+' / 2':'Pair '+(index-1)+' / 18';turn=0;plays=0;play()}
+function finish(){if(saved)return;waiting=true;clearTimeout(timeout);cancelAnimationFrame(frame);get('task').hidden=true;get('end').hidden=false;saved=JSON.stringify({session:data.session,answers,seconds:(times()-start)/1000})}
+get('begin').onclick=()=>{get('intro').hidden=true;get('task').hidden=false;start=times();timeout=setTimeout(finish,600000);next()};
+get('replay').onclick=play;
+get('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([saved],{type:'application/json'}));a.download=data.session+'.json';a.click()};
+</script></html>
