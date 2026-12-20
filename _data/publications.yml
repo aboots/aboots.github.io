@@ -23,6 +23,68 @@
 #
 # His name is bolded automatically when it matches site.author.name.
 
+- id: dzikunu2026prostcam
+  title: "ProstCam: Interpretable Prostate Cancer Detection in Micro-Ultrasound under Weak Concept Supervision"
+  status: accepted
+  abbr: IPCAI
+  venue_class: ipcai
+  venue: "Early Accepted at IPCAI 2027"
+  detail: "Early Accepted"
+  year: 2026
+  venue_year: 2027
+  topics: [medical]
+  preview: /images/publications/prostcam.webp
+  preview_alt: "ProstCam pipeline: a micro-ultrasound frame is mapped to PRI-MUS concepts that feed risk-score and cancer heads, with a Grad-CAM risk map."
+  authors:
+    - name: Obed Dzikunu
+    - name: Mohamed Harmanani
+    - name: Zhuoxin Guo
+    - name: Mohammad Mahdi Abootorabi
+    - name: Emese Elkind
+    - name: Hannes Cash
+    - name: Ferdinand Luger
+    - name: Adam Kinnaird
+    - name: Brian Wodlinger
+    - name: Parvin Mousavi
+    - name: Purang Abolmaesumi
+  links:
+    - label: arXiv
+      icon: arxiv
+      url: https://arxiv.org/abs/2612.10694
+
+- id: guo2026prostategps
+  title: "ProstateGPS: Whole Gland Pattern Semantics for Prostate Cancer Localization on Micro-Ultrasound"
+  status: accepted
+  abbr: IPCAI
+  venue_class: ipcai
+  venue: "Early Accepted at IPCAI 2027"
+  detail: "Early Accepted"
+  year: 2026
+  venue_year: 2027
+  topics: [medical]
+  preview: /images/publications/prostategps.webp
+  preview_alt: "ProstateGPS pipeline: whole-gland imaging-pattern segmentation guides cancer localization and a PCa heatmap."
+  authors:
+    - name: Zhuoxin Guo
+    - name: Mohamed Harmanani
+    - name: Matthew Pirie
+    - name: Obed Dzikunu
+    - name: Emese Elkind
+    - name: Mohammad Mahdi Abootorabi
+    - name: Paul F.R. Wilson
+    - name: Giovanni Lughezzani
+    - name: Felipe Urdaneta
+    - name: Ferdinand Luger
+    - name: Hannes Cash
+    - name: Adam Kinnaird
+    - name: Brian Wodlinger
+    - name: Purang Abolmaesumi
+    - name: Parvin Mousavi
+  links:
+    - label: Paper
+      icon: paper
+      url: /files/ProstateGPS.pdf
+
 - id: abootorabi2026protocouncil
   title: "ProtoCouncil: Multi-Encoder Anatomical Prototypes for Prostate Cancer Detection in Micro-Ultrasound"
   status: accepted
