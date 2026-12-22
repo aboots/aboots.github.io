@@ -211,7 +211,10 @@
     - label: arXiv
       icon: arxiv
       url: https://arxiv.org/abs/2604.15494
-    - label: OpenReview
+    - label: PDF
+      icon: paper
+      url: /files/ProtoTTA.pdf
+    - label: Workshop version
       icon: openreview
       url: https://openreview.net/pdf?id=ZpqPlsdQTn
     - label: Code
