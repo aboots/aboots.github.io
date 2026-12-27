@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand movements and speech</title>
+<link rel="icon" href="data:,">
+<style>
+body{background:#f1f5f6;color:#173344;font:18px/1.5 system-ui,sans-serif;margin:0}
+main{background:white;margin:12vh auto;padding:32px;max-width:36em;border-radius:14px;box-shadow:0 5px 25px #0023330a;border-top:4px solid #12675f}
+h1{font-size:1.45em;margin:0}button{font:inherit;padding:7px 20px;border:none;border-radius:7px;background:#086259;color:white;cursor:pointer}
+</style></head><body>
+<main><h1>Hand movements and speech</h1>
+<p id="state" role="status">Please use the complete link in your invitation. If it does not open, ask the person who invited you to resend it.</p>
+<noscript>Please enable JavaScript and use the full link in your invitation.</noscript>
+<button id="again" hidden onclick="location.reload()">Try again</button></main>
+<script>
+(async()=>{
+ const state=document.getElementById('state'), again=document.getElementById('again');
+ const m=location.hash.match(/^#([a-zA-Z0-9_-]{43})(?:\.([a-f0-9]{64}))?$/);
+ if(!m)return;
+ if(!window.crypto?.subtle||!window.DecompressionStream){state.textContent='Please use a recent desktop browser such as Chrome, Edge or Safari.';return}
+ state.textContent='Loading the study. Please keep this tab open.';
+ try{
+  const raw=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')+'=');
+  const k=await crypto.subtle.importKey('raw',Uint8Array.from(raw,c=>c.charCodeAt(0)),{name:'AES-GCM'},false,['decrypt']);
+  const resp=await fetch('./session.bin',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+  if(!resp.ok) throw Error();
+  const data=new Uint8Array(await resp.arrayBuffer());
+  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},k,data.slice(12));
+  const {html,endpoint,token}=await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)||!/^[a-f0-9]{64}$/.test(token))throw Error();
+  window.__B18=Object.freeze({endpoint,token:m[2]||token,test:Boolean(m[2])});
+  document.open();document.write(html);document.close()
+ }catch(e){
+  state.textContent='The study could not load. Check your connection and use the entire invitation link, including everything after the # symbol.';
+  again.hidden=false
+ }
+})();
+</script>
+</body></html>
