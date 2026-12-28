@@ -24,13 +24,15 @@ h1{font-size:1.45em;margin:0}button{font:inherit;padding:7px 20px;border:none;bo
  try{
   const raw=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')+'=');
   const k=await crypto.subtle.importKey('raw',Uint8Array.from(raw,c=>c.charCodeAt(0)),{name:'AES-GCM'},false,['decrypt']);
-  const resp=await fetch('./session.bin',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+  const legacyKey='B18-'+(m[2]?'test':'live')+'-StudyB-1227-18-v5g-online-8ac959e1da8f34d9';
+  const ongoing=localStorage.getItem(legacyKey)!==null||sessionStorage.getItem(legacyKey+'-received')!==null;
+  const resp=await fetch(ongoing?'./session.bin':'./session_h.bin',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
   if(!resp.ok) throw Error();
   const data=new Uint8Array(await resp.arrayBuffer());
   const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},k,data.slice(12));
   const {html,endpoint,token}=await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
   if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)||!/^[a-f0-9]{64}$/.test(token))throw Error();
-  window.__B18=Object.freeze({endpoint,token:m[2]||token,test:Boolean(m[2])});
+  window.__B18=Object.freeze({endpoint,legacyKey,token:m[2]||token,test:Boolean(m[2])});
   document.open();document.write(html);document.close()
  }catch(e){
   state.textContent='The study could not load. Check your connection and use the entire invitation link, including everything after the # symbol.';
